@@ -110,7 +110,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#faf9f6}
 .mapsec{max-width:none;padding-left:0;padding-right:0}
 .mapsec .hd{max-width:1240px;margin:0 auto;padding:0 22px}
 .mapwrap{position:relative;margin-top:24px;height:min(78vh,760px);min-height:460px;background:#e8e6df}
-#map{position:absolute;inset:0}
+
 .mapctl{position:absolute;z-index:5;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 28px)}
 .layers{background:rgba(255,255,255,.96);border-radius:14px;box-shadow:var(--sh);padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
 .layers label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:5px 9px;border-radius:999px;background:#f3f2ee;cursor:pointer;user-select:none;transition:.2s}
