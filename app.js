@@ -37,7 +37,7 @@
     var t0 = null, dur = 1500;
     function step(t) {
       if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4), v = to * e;
-      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-CA')) + suf;
+      el.textContent = pre + (dec ? v.toFixed(dec) : el.dataset.raw ? String(Math.round(v)) : Math.round(v).toLocaleString('en-CA')) + suf;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -93,7 +93,7 @@
       kpi(nInc, 0, '', ' of 6', 'Competitors offering free rent', 'Up to 2 months free') +
       kpi(2027, 0, 'Aug ', '', 'First move-ins', 'Pre-leasing from May 2027') +
       '</div><div class="verdict rv d3"><div>Draft rents: 4–16% below competitor asking rents for 1- to 3-bed suites</div><div>Per sq ft: in line with the market</div><div>Plan for incentives at launch</div></div></div></header>';
-    function kpi(v, dec, pre, suf, lab, sm) { return '<div class="kpi rv"><b data-to="' + v + '" data-dec="' + dec + '" data-pre="' + pre + '" data-suf="' + suf + '">' + pre + '0' + suf + '</b><span>' + lab + '</span><small>' + sm + '</small></div>'; }
+    function kpi(v, dec, pre, suf, lab, sm) { return '<div class="kpi rv"><b' + (v === 2027 ? ' data-raw="1"' : '') + ' data-to="' + v + '" data-dec="' + dec + '" data-pre="' + pre + '" data-suf="' + suf + '">' + pre + '0' + suf + '</b><span>' + lab + '</span><small>' + sm + '</small></div>'; }
 
     /* rents by type */
     h += '<section id="rents"><div class="eyebrow rv">Palace Arms vs. market by suite type</div><h2 class="rv d1">Draft rents sit below competitor asking rents for every suite type except studios.</h2>' +
@@ -169,7 +169,7 @@
     $('#blab').innerHTML = TYPES.map(function (t, i) {
       var d = pct(vals[i][0], vals[i][1]);
       var col = Math.abs(d) < 3 ? 'var(--amber)' : d < 0 ? 'var(--g2)' : 'var(--red)';
-      return '<div>' + TLAB[t] + '<span>' + D.pa.types[t].units + ' suites</span><span class="delta" style="color:' + col + '">' + sgn(d) + ' vs mkt</span></div>';
+      var ff = mode === 'rent' ? fmt$ : fmtP; return '<div>' + TLAB[t] + '<span>' + D.pa.types[t].units + ' suites</span><span class="mv"><em style="color:#034638">' + ff(vals[i][0]) + '</em><em>' + ff(vals[i][1]) + '</em></span><span class="delta" style="color:' + col + '">' + sgn(d) + ' vs mkt</span></div>';
     }).join('');
     var el = $('#bars');
     el.__anim = function () { $$('.bar', el).forEach(function (b, i) { setTimeout(function () { b.style.height = b.dataset.h + '%'; }, i * 60); }); };
@@ -204,7 +204,7 @@
       var dec = c.dec ? '<div class="note" style="margin-top:0">Dec 2026 check: ' + Object.keys(c.dec).filter(function (k) { return TLAB[k]; }).map(function (k) { return TLAB[k] + ' ' + fmt$(c.dec[k]); }).join(' · ') + (c.dec.inc ? ' · Offer: ' + esc(c.dec.inc) : '') + '</div>' : '';
       return '<div class="card comp rv d' + (i % 3 + 1) + '" data-name="' + esc(c.name) + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>' + esc(c.name) + '</h3>' + st + '</div>' +
         '<div class="meta">' + esc(c.addr) + ' · ' + c.km + ' km · ' + esc(c.pm) + '</div>' +
-        '<div class="stats"><div><b>' + fmtP(c.u_psf) + '</b><span>avg / sq ft</span></div><div><b>' + (c.vac * 100).toFixed(1) + '%</b><span>vacancy Q2-26</span></div><div><b>' + c.suites + '</b><span>suites · ' + String(c.first_occ).replace(/\s+/g, ' ') + '</span></div></div>' +
+        '<div class="stats"><div><b>' + fmtP(c.u_psf) + '</b><span>avg / sq ft</span></div><div><b>' + (c.vac * 100).toFixed(1) + '%</b><span>vacancy Q2-26</span></div><div><b>' + c.suites + '</b><span>suites · opened ' + String(c.first_occ).replace(/\s+/g, ' ') + '</span></div></div>' +
         '<div class="trent"></div><div class="chips">' + amenChips(c) + '</div>' +
         '<div class="promo"><b>Aug 2026 offer:</b> ' + esc(c.promo_aug) + '</div>' + dec +
         '<div class="meta">Parking ' + (c.parking ? '$' + c.parking + '/mo' : 'n/a') + ' · Locker $' + c.locker + '/mo · Heat ' + (/^yes/i.test(c.heat) ? 'included' : 'extra') + '</div></div>';
@@ -236,7 +236,7 @@
     var T = D.pa.types.Total;
     var cards = [
       { h: 'No incentive', m: 0, t: 12, d: 'Draft rent roll as it stands.' },
-      { h: '1 month free (12-month lease)', m: 1, t: 12, d: 'What Liberty House, West House and 39 Niagara offer or have offered.' },
+      { h: '1 month free (12-month lease)', m: 1, t: 12, d: 'In line with West House and 39 Niagara. Liberty House offers ½ month.' },
       { h: '2 months free (12-month lease)', m: 2, t: 12, d: 'Matches SVNTY, Novus, Trilogy (24-month term) and The Marquee.' }
     ];
     $('#inc').innerHTML = cards.map(function (c, i) {
@@ -279,10 +279,10 @@
     var R = [
       ['Keep face rents near $4.75/sq ft; compete through incentives', 'The draft rents already sit 4–12% below competitor asking rents for 1-, 2- and 3-bed suites. Cutting face rent gives up revenue for the life of each lease. A time-limited free month can be withdrawn as the building fills.', 'Leasing team view (Aug 2026): adding about 3% to face rents and offering free rent would put the building near $4.90/sq ft.'],
       ['Budget for 1 month free across the building and 2 months on slower suites', 'Five of six competitors advertise free rent, and most new buildings offer 2 months. One month free brings Palace Arms to about $' + (T.Total.psf * 11 / 12).toFixed(2) + '/sq ft net. Two months brings it to $' + (T.Total.psf * 10 / 12).toFixed(2) + '. Build both into the pro forma now.', 'Also budget the $500–$1,500 move-in bonus the leasing team flagged.'],
-      ['Price against SVNTY and 1071 King West, not just the stabilized buildings', 'SVNTY is 340 m away and was 64.5% vacant in mid-2026, with 2 months free, a gym membership and a gift card. 1071 King West (298 rentals, launched December 2026) will lease in the same 2027 window.', 'Collect 1071 King West\'s rents as soon as they are published.'],
+      ['Price against SVNTY and 1071 King West, not just the stabilized buildings', 'SVNTY is 340 m away and was 64.5% vacant in mid-2026, with 2 months free, a gym membership and a gift card. 1071 King West (298 rentals, branding launched December 2026) will lease in the same 2027 window.', 'Collect 1071 King West\'s rents as soon as they are published.'],
       ['Lock in parking early', 'Competitors charge $175–$450 a month for parking, and a lack of parking has cost us applicants at other lease-ups. Secure the 50 stalls (option for 75) at the office building across the street before pre-leasing starts.', 'Leasing team recommendation, June 2026.'],
       ['Use 2-bed suites as the value story', 'The 2-bed draft rent is ' + fmt$(T['2B'].rent) + ' against a ' + fmt$(D.mkt['2B'].rent) + ' competitor average, 4% lower and on a similar suite size. Lead marketing with "2-bed, 2-bath for less than Liberty Village" to draw households and sharers.', ''],
-      ['Close the amenity gaps or price them in', 'Most competitors offer co-working (5 of 6), 24-hour concierge (5 of 6), a rooftop terrace and pet amenities (3 of 6), and 3 of 6 have a rooftop pool. Confirm what Palace Arms will have. Use the heritage hotel story and the streetcar at the door to stand out.', 'Heat is included at 3 of 6 competitors. Decide early how utilities and the internet bundle will be presented.'],
+      ['Close the amenity gaps or price them in', 'Competitors offer co-working (5 of 6), 24-hour concierge (5 of 6), a rooftop terrace or BBQ (5 of 6), pet amenities (3 of 6) and a rooftop pool (3 of 6). Confirm what Palace Arms will have. Use the heritage hotel story and the streetcar at the door to stand out.', 'Heat is included at 3 of 6 competitors. Decide early how utilities and the internet bundle will be presented.'],
       ['Start counting leads now', 'The banner drew 25 QR scans in 3 days with no website. Set up an auto-reply and CRM tracking on the palacearms@ inbox before the March launch, so the pre-leasing list is ready in May.', '']
     ];
     $('#reclist').innerHTML = R.map(function (r, i) { return '<div class="card rec rv d' + (i % 2 + 1) + '"><h4>' + r[0] + '</h4><p>' + r[1] + '</p>' + (r[2] ? '<div class="why">' + r[2] + '</div>' : '') + '</div>'; }).join('');

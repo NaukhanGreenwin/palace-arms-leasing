@@ -247,3 +247,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .mapbtns{top:8px;right:8px;bottom:auto}.mapbtns button{width:38px;height:38px}
  .wout{grid-template-columns:1fr 1fr}.wgrid{grid-template-columns:1fr}
 }
+
+.nav-links{justify-content:flex-start}.nav-links a:first-child{margin-left:auto}
+.mv{display:none!important}
+@media (max-width:680px){.bars .bar i{display:none}.mv{display:flex!important;flex-direction:column;font-size:11px!important;line-height:1.3;margin-top:3px}.mv em{font-style:normal;font-weight:650;color:#27363b}}
