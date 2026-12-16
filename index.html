@@ -7,25 +7,32 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#034638">
-<title>Palace Arms · Leasing Competitive Analysis · Greenwin</title>
-<link rel="icon" href="assets/greenwin-mark.svg">
-<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<title>Palace Arms · Leasing analysis · Greenwin</title>
+<link rel="icon" href="./assets/greenwin-mark.svg">
+<link rel="preload" href="./fonts/GeneralSans-Semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/Inter-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./build/index-DpvLblUJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./build/style-CBasXgO4.css">
 </head>
 <body class="locked">
 <div id="gate" class="gate">
-  <div class="gate-card">
-    <img src="assets/greenwin-logo-white.svg" alt="Greenwin" class="gate-logo">
-    <h1>Palace Arms</h1>
-    <p class="gate-sub">Leasing competitive analysis · Private</p>
-    <form id="gate-form" autocomplete="off">
-      <input id="gate-pw" type="password" inputmode="text" autocapitalize="characters" placeholder="Passcode" aria-label="Passcode" autocomplete="current-password">
-      <button type="submit">Enter</button>
+  <div class="gate-top">
+    <img src="./assets/greenwin-logo-white.svg" alt="Greenwin" class="gate-logo" width="44" height="45">
+    <span class="label label-inv">Private &middot; Not for distribution</span>
+  </div>
+  <div class="gate-main">
+    <p class="label label-inv">Leasing competitive analysis &middot; December 2026</p>
+    <h1 class="gate-title">Palace Arms</h1>
+    <form id="gate-form" class="gate-form" autocomplete="off">
+      <label for="gate-pw" class="label label-inv">Passcode</label>
+      <div class="gate-row">
+        <input id="gate-pw" type="password" autocapitalize="characters" spellcheck="false" autocomplete="current-password">
+        <button type="submit">Enter<svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+      <p id="gate-err" class="gate-err" aria-live="polite"></p>
     </form>
-    <p id="gate-err" class="gate-err" aria-live="polite"></p>
   </div>
 </div>
 <div id="app" hidden></div>
-<script src="app.js"></script>
 </body>
 </html>
